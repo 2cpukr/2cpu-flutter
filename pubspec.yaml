@@ -1,0 +1,37 @@
+name: twocpu_app
+description: 2CPU 커뮤니티 모바일 앱 (javaboard 앱 코어 위에 만든 사이트 앱)
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # 앱 코어. 웹의 2cpu-custom처럼 버전을 고정하지 않고 main을 씁니다.
+  # 코어 업데이트 받기: flutter pub upgrade javaboard_app
+  javaboard_app:
+    git:
+      url: https://github.com/2cpukr/javaboard-flutter
+      ref: main
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  http: ^1.2.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+
+# 앱 아이콘: dart run flutter_launcher_icons
+# 2cpu 전용 아이콘이 생기면 assets/icon의 두 파일만 바꿉니다(지금은 javaboard 아이콘).
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  remove_alpha_ios: true
+  adaptive_icon_background: "#111827"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
