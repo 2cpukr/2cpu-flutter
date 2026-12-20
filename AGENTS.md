@@ -6,6 +6,8 @@
 - **javaboard-flutter(코어)는 고치지 않습니다.** 2CPU 앱 이름·아이콘·서버 주소·테마·2cpu 전용 화면은 모두 이 저장소에서 만듭니다.
 - 필요한 확장 지점이 코어(`JavaboardConfig`)에 없으면, 코어 화면을 이 저장소에 복사하지 말고 멈추고 사용자에게 알립니다(모든 사이트에 쓸모 있는 확장 지점을 javaboard-flutter에 따로 제안).
 
+- **앱은 회원 기능만** 둡니다. 관리자 화면·관리 버튼은 넣지 않고 관리는 웹 관리자 화면에서 합니다(작은 화면이 어지러워지지 않게). 꼭 필요한 관리 동작이 생기면 코어 javaboard-flutter에 그것만 작게 더합니다(이 저장소에 관리 화면을 만들지 않음).
+
 ## 1. 무엇을 어디에
 - 설정: `lib/twocpu_config.dart`(비밀값 금지). 앱 시작: `lib/main.dart`(`runJavaboard(twocpuConfig)`).
 - 2cpu 전용 화면: `lib/screens/`, `menus`에 연결. 서버는 `session.api`로.
