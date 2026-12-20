@@ -18,6 +18,8 @@ flutter run                                  # 개발: 에뮬레이터에서 본
 flutter build apk --release                  # 출시: https://2cpu.kr
 ```
 
+SNS 로그인을 쓰려면 브라우저가 앱으로 돌아올 주소(`javaboard://auth`, 서버 설정 `app.sign_in_callback`)를 만든 안드로이드·iOS 폴더에 등록합니다. 방법은 javaboard-flutter README "처음 실행하기"에 있습니다.
+
 서버 주소는 `--dart-define=API_BASE_URL=https://...`로 바꿀 수 있습니다. 출시 빌드는 https 주소만 씁니다.
 
 ## 코어 업데이트 받기
