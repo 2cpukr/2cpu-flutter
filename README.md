@@ -15,7 +15,7 @@ git clone https://github.com/2cpukr/2cpu-flutter.git
 cd 2cpu-flutter
 flutter create --org kr.twocpu --project-name twocpu_app --platforms android,ios .
 flutter pub get
-dart run flutter_launcher_icons
+dart run icons_launcher:create
 flutter run                                  # 개발: 에뮬레이터에서 본 PC의 localhost:8080
 flutter build apk --release                  # 출시: https://2cpu.kr
 ```

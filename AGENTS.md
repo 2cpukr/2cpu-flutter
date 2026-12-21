@@ -11,7 +11,7 @@
 ## 1. 무엇을 어디에
 - 설정: `lib/twocpu_config.dart`(비밀값 금지). 앱 시작: `lib/main.dart`(`runJavaboard(twocpuConfig)`).
 - 2cpu 전용 화면: `lib/screens/`, `menus`에 연결. 서버는 `session.api`로.
-- 아이콘: `assets/icon/`(`dart run flutter_launcher_icons`). 패키지 ID: `kr.twocpu`(`flutter create --org`).
+- 아이콘: `assets/icon/`(`dart run icons_launcher:create`). 패키지 ID: `kr.twocpu`(`flutter create --org`).
 - 코어 공개 API는 `package:javaboard_app/javaboard_app.dart`만 씁니다.
 
 ## 2. 지킬 규칙
