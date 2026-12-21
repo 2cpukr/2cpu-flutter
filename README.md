@@ -32,6 +32,19 @@ SNS 로그인을 쓰려면 브라우저가 앱으로 돌아올 주소(`javaboard
 flutter pub upgrade javaboard_app
 ```
 
+## 새 버전 내기
+
+앱을 낼 때마다 버전을 올립니다. 버전은 `pubspec.yaml`에만 있고, 앱은 설치된 자기 버전을 서버에 알립니다(코어 버전이 아님). 코어만 업데이트해 다시 낼 때도 올립니다.
+
+```bash
+dart run javaboard_app:bump_version          # 끝자리를 하나 올림(1.0.0처럼 적으면 그 버전으로)
+git commit -am "2CPU 앱 새 버전"
+flutter build appbundle --release            # 안드로이드(Play 스토어)
+flutter build ipa --release                  # iOS(Mac에서)
+```
+
+옛 앱을 막는 최소 버전은 안드로이드와 iOS를 따로 정합니다. 언제 올리는지는 [javaboard-flutter README "새 버전 내기"](https://github.com/2cpukr/javaboard-flutter#새-버전-내기)에 있습니다.
+
 ## 2cpu 전용 화면 더하기
 
 `lib/screens/`에 화면을 만들고 `lib/twocpu_config.dart`의 `menus`에 더합니다. 화면은 `session.api`로 서버 API를 씁니다. 코어에 필요한 확장 지점이 없으면 이 저장소에서 코어를 흉내 내지 말고 javaboard-flutter의 `JavaboardConfig`에 확장 지점을 먼저 더합니다.

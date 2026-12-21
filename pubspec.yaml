@@ -1,7 +1,7 @@
 name: twocpu_app
 description: 2CPU 커뮤니티 모바일 앱 (javaboard 앱 코어 위에 만든 사이트 앱)
 publish_to: "none"
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ">=3.5.0 <4.0.0"
