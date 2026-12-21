@@ -8,9 +8,11 @@
 
 ## 처음 실행하기
 
-안드로이드/iOS 폴더는 처음 한 번 만들어 주세요.
+윈도 11에서 Flutter·Android Studio를 처음 깐다면 [javaboard-flutter README "처음 실행하기"](https://github.com/2cpukr/javaboard-flutter#처음-실행하기-윈도-11-안드로이드)의 **1~3단계**를 먼저 따라 합니다(Git·Flutter 깔기, 안드로이드 SDK와 라이선스, `flutter doctor` 확인). 그다음 이 저장소를 받아 그 폴더에서 아래를 실행합니다. 안드로이드/iOS 폴더는 처음 한 번만 만듭니다.
 
 ```bash
+git clone https://github.com/2cpukr/2cpu-flutter.git
+cd 2cpu-flutter
 flutter create --org kr.twocpu --project-name twocpu_app --platforms android,ios .
 flutter pub get
 dart run flutter_launcher_icons
