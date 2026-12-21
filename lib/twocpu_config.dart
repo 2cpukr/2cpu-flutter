@@ -9,8 +9,11 @@ const twocpuApiBaseUrl = String.fromEnvironment(
   defaultValue: kReleaseMode ? 'https://2cpu.kr' : 'http://10.0.2.2:8080',
 );
 
-/// 2cpu 로고 글자의 파란색(웹 사이트 테마의 대표 색과 같음).
-const twocpuBlue = Color(0xFF2E66D0);
+/// 옛 2cpu.co.kr의 파란색(#336699). 색 단계를 만드는 바탕입니다.
+const twocpuBlue = Color(0xFF336699);
+
+/// 앱의 대표 색: 옛 2cpu 파란색을 조금 밝고 흐리게 한 것(눈이 편하게).
+const twocpuSoftBlue = Color(0xFF4A78A8);
 
 /// 2CPU 앱 설정. 2cpu 전용 화면은 lib/screens/에 만들고 menus에 더합니다.
 final twocpuConfig = JavaboardConfig(
@@ -19,7 +22,7 @@ final twocpuConfig = JavaboardConfig(
   theme: ThemeData(
     colorScheme: ColorScheme.fromSeed(
       seedColor: twocpuBlue,
-      primary: twocpuBlue,
+      primary: twocpuSoftBlue,
     ),
     useMaterial3: true,
   ),
