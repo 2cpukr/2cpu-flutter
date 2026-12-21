@@ -15,9 +15,8 @@ permissions:
 jobs:
   app:
     name: 앱
-    uses: 2cpukr/javaboard-flutter/.github/workflows/tests.yml@claude/project-thread-1kb85a
+    uses: 2cpukr/javaboard-flutter/.github/workflows/tests.yml@main
     with:
       org: kr.twocpu
       project_name: twocpu_app
       categories: '["feature", "screen", "security"]'
-      core_ref: claude/project-thread-1kb85a
