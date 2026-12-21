@@ -18,5 +18,6 @@
 - 화면 모양(색, 크기, 배치)을 바꿀 때는 먼저 시안(캡처)을 보여 주고 승인을 받습니다.
 - 운영에 필요한 최소한의 정보만 수집합니다.
 - 출시 빌드는 https 서버 주소만 씁니다.
+- 앱을 새로 낼 때마다 `dart run javaboard_app:bump_version`으로 버전을 올립니다(README "새 버전 내기").
 - `pubspec.lock`은 커밋합니다. 코어 업데이트는 `flutter pub upgrade javaboard_app` 뒤 lock 커밋.
 - 확인: `flutter analyze --no-fatal-infos`, `flutter test`. 테스트는 분류 폴더(`test/feature`·`screen`·`security`, 필요하면 `performance`·`data`)에 두고, 작업하면 걸리는 분류마다 개선할 점이 있는지 봅니다. PR의 검사가 모두 통과해야 머지합니다.
