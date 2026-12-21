@@ -56,6 +56,16 @@ dependency_overrides:
 
 ## 테스트
 
+PR과 main마다 GitHub이 코드 검사, 분류별 테스트, 가상 폰 테스트를 돌립니다. 방법은 코어와 함께 씁니다([javaboard-flutter README "테스트"](https://github.com/2cpukr/javaboard-flutter#테스트)). 이 저장소에는 2CPU 앱에만 해당하는 것만 둡니다.
+
+- `test/feature` 기능: 2CPU 이름과 설정으로 켜지는지
+- `test/screen` 화면: 2CPU 색의 글자 대비, 버튼 이름
+- `test/security` 보안: 출시 주소가 https인지
+- `integration_test` 가상 안드로이드 폰에서 앱을 켜고 진짜 서버의 게시판을 엶
+
+성능과 데이터는 이 저장소에 따로 볼 것이 없어 코어에서만 봅니다. 새로 필요하면 `test/performance`·`test/data`를 만들고 `.github/workflows/tests.yml`의 `categories`에 더합니다.
+
 ```bash
+flutter analyze --no-fatal-infos
 flutter test
 ```

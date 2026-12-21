@@ -18,8 +18,4 @@ void main() {
         .pumpWidget(JavaboardApp(session: session, config: twocpuConfig));
     expect(find.text('2CPU'), findsOneWidget);
   });
-
-  test('출시 빌드 기본 서버는 https', () {
-    expect(serverAddressProblem('https://2cpu.kr', release: true), isNull);
-  });
 }
