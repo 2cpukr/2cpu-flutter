@@ -1,0 +1,22 @@
+# 코드 검사, 분류별 테스트, 가상 안드로이드 폰. 방법은 코어 javaboard-flutter의 것을 그대로 씁니다.
+name: Tests
+
+on:
+  pull_request:
+    paths-ignore: ['**.md']
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: 앱
+    uses: 2cpukr/javaboard-flutter/.github/workflows/tests.yml@main
+    with:
+      org: kr.twocpu
+      project_name: twocpu_app
+      categories: '["feature", "screen", "security"]'
