@@ -22,7 +22,9 @@ flutter build apk --release                  # 출시: https://2cpu.kr
 
 SNS 로그인을 쓰려면 브라우저가 앱으로 돌아올 주소(`javaboard://auth`, 서버 설정 `app.sign_in_callback`)를 만든 안드로이드·iOS 폴더에 등록합니다. 방법은 javaboard-flutter README "처음 실행하기"에 있습니다.
 
-서버 주소는 `--dart-define=API_BASE_URL=https://...`로 바꿀 수 있습니다. 출시 빌드는 https 주소만 씁니다.
+푸시 알림을 쓰려면 이 폴더에 `push.json`(git 제외)을 만들고 앱을 만들 때 `--dart-define-from-file=push.json`을 붙입니다. 넣을 값과 Firebase 준비는 [javaboard-flutter README "푸시 알림 켜기"](https://github.com/2cpukr/javaboard-flutter#푸시-알림-켜기)에 있습니다. 넣지 않으면 푸시 없이 그대로 동작합니다.
+
+서버 주소는 `--dart-define=API_BASE_URL=https://...`로 바꿀 수 있습니다. 출시 빌드는 https 주소만 씁니다. 개발할 때 http 서버에서 웹편집기까지 열려면 javaboard-flutter README "4단계: 앱 띄우기"의 안드로이드 설정을 더합니다.
 
 ## 코어 업데이트 받기
 
