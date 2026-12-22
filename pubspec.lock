@@ -545,7 +545,7 @@ packages:
     description:
       path: "."
       ref: main
-      resolved-ref: c67366a4a4cfa55b5a4ad546e6270e3ec11412bb
+      resolved-ref: cbc0e6517e1fabcf769384cb1736e3deaf7ccf41
       url: "https://github.com/2cpukr/javaboard-flutter"
     source: git
     version: "0.1.1+2"
