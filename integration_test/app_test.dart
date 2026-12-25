@@ -19,7 +19,7 @@ void main() {
     await tester.tapOn(find.byTooltip('내 정보'));
     await tester.tapOn(find.widgetWithText(FilledButton, '로그인'));
     await tester.see(find.text('회원가입'));
-    await tester.pageBack();
+    await tester.tapOn(find.byType(BackButton));
     await tester.tapOn(find.byTooltip('게시판'));
     await tester.tapOn(find.text('앱 시험 게시판'));
     await tester.see(find.text('글이 없습니다.'));
