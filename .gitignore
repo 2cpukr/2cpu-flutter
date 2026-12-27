@@ -8,3 +8,7 @@ build/
 .vscode/
 pubspec_overrides.yaml
 push.json
+# 출시 서명(README "출시 준비하기")
+key.properties
+*.jks
+*.keystore
