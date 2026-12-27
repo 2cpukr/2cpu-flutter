@@ -34,6 +34,12 @@ SNS 로그인을 쓰려면 브라우저가 앱으로 돌아올 주소(`javaboard
 flutter pub upgrade javaboard_app
 ```
 
+## 출시 준비하기
+
+Play 스토어에 처음 내기 전에 서명 키를 한 번 만들고 안드로이드 폴더에 넣습니다. 새로 만든 폴더는 시험용 키로 서명하고, 스토어는 그런 앱을 받지 않습니다. 방법은 [javaboard-flutter README "출시 준비하기"](https://github.com/2cpukr/javaboard-flutter#출시-준비하기-안드로이드-서명)에 있습니다(2CPU는 서버 주소가 설정에 있어 `--dart-define`은 빼도 됨). 키 파일과 `key.properties`는 git에 올리지 않습니다.
+
+앱을 낸 뒤 웹 관리자 환경설정 "앱"의 안드로이드 앱 패키지 이름에 `kr.twocpu.twocpu_app`(`android/app/build.gradle.kts`의 `applicationId`)을 적습니다. SNS 로그인을 마친 브라우저가 우리 앱만 엽니다.
+
 ## 새 버전 내기
 
 앱을 낼 때마다 버전을 올립니다. 버전은 `pubspec.yaml`에만 있고, 앱은 설치된 자기 버전을 서버에 알립니다(코어 버전이 아님). 코어만 업데이트해 다시 낼 때도 올립니다.
