@@ -28,6 +28,9 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
+# 켜는 동안의 화면 색(테마의 바탕색과 같게): dart run javaboard_app:start_screen
+start_screen_color: "#F8F9FF"
+
 # 앱 아이콘: dart run icons_launcher:create
 # 2cpu 전용 아이콘이 생기면 assets/icon의 두 파일만 바꿉니다(지금은 javaboard 아이콘).
 icons_launcher:
