@@ -16,6 +16,7 @@ cd 2cpu-flutter
 flutter create --org kr.twocpu --project-name twocpu_app --platforms android,ios .
 flutter pub get
 dart run icons_launcher:create
+dart run javaboard_app:start_screen           # 켜는 동안의 화면을 앱 바탕색으로(pubspec.yaml의 start_screen_color)
 flutter run                                  # 개발: 에뮬레이터에서 본 PC의 localhost:8080
 flutter build apk --release                  # 출시: https://2cpu.kr
 ```
