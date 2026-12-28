@@ -17,6 +17,7 @@ flutter create --org kr.twocpu --project-name twocpu_app --platforms android,ios
 flutter pub get
 dart run icons_launcher:create
 dart run javaboard_app:start_screen           # 켜는 동안의 화면을 앱 바탕색으로(pubspec.yaml의 start_screen_color)
+dart run tool/google_analytics.dart          # 광고 ID 권한을 빼고 구글 애널리틱스 설정을 넣음
 flutter run                                  # 개발: 에뮬레이터에서 본 PC의 localhost:8080
 flutter build apk --release                  # 출시: https://2cpu.kr
 ```
@@ -24,6 +25,28 @@ flutter build apk --release                  # 출시: https://2cpu.kr
 SNS 로그인을 쓰려면 브라우저가 앱으로 돌아올 주소(`javaboard://auth`, 서버 설정 `app.sign_in_callback`)를 만든 안드로이드·iOS 폴더에 등록합니다. 방법은 javaboard-flutter README "처음 실행하기"에 있습니다.
 
 푸시 알림을 쓰려면 이 폴더에 `push.json`(git 제외)을 만들고 앱을 만들 때 `--dart-define-from-file=push.json`을 붙입니다. 넣을 값과 Firebase 준비는 [javaboard-flutter README "푸시 알림 켜기"](https://github.com/2cpukr/javaboard-flutter#푸시-알림-켜기)에 있습니다. 넣지 않으면 푸시 없이 그대로 동작합니다.
+
+## 구글 애널리틱스
+
+앱에서 연 첫 화면, 글 목록, 글 보기를 구글로 보냅니다(`lib/google_analytics.dart`). 비밀글·내 정보·쪽지 등은 보내지 않고, 회원 번호·닉네임은 보내지 않으며, 광고 ID와 광고 기능은 뺍니다. `push.json`을 넣어 만든 앱에서만 되고, 웹 관리자 사이트 설정의 `analytics.app_enabled`를 켜야 보냅니다(처음에는 꺼짐, 서버 javaboard 0.6.42부터).
+
+1. Firebase 콘솔 > 프로젝트 설정 > 통합 > **Google 애널리틱스**에서 사용 설정합니다.
+2. 애널리틱스 관리 > 데이터 수집에서 **Google 신호 데이터**는 끈 채로 둡니다.
+3. `push.json`을 만들거나 바꾸면 `dart run tool/google_analytics.dart`를 다시 실행합니다. 안드로이드·iOS 폴더를 새로 만들었을 때도 꼭 실행합니다. **빼먹으면 앱에 광고 ID 권한이 붙어** 스토어에 적은 내용과 달라집니다. `push.json`이 없어도 실행합니다.
+4. iOS는 광고 ID 부분을 빼고 만듭니다(Mac에서): `FIREBASE_ANALYTICS_WITHOUT_ADID=true flutter build ipa --release --dart-define-from-file=push.json`
+5. 앱을 낸 뒤 관리자가 `analytics.app_enabled`를 켜고, 앱을 다시 켜서 글을 몇 개 봅니다. Firebase의 **DebugView**에서 바로 보려면 폰을 PC에 연결하고 `adb shell setprop debug.firebase.analytics.app kr.twocpu.twocpu_app`을 실행합니다(끝나면 `.none.`으로).
+
+스토어에 앱을 낼 때 적을 것(구글이 모으는 것: [안드로이드](https://support.google.com/analytics/answer/11582702), [iOS](https://support.google.com/analytics/answer/10285841)):
+
+| 스토어 | 적을 것 |
+| --- | --- |
+| Play 데이터 보안 | 수집함: 앱 활동(앱 상호작용), 기기 또는 기타 ID(앱 설치 식별값), 대략적인 위치(구글이 IP로 짐작하는 지역). 목적: 분석. 전송 중 암호화함 |
+| Play 광고 ID | 사용 안 함 |
+| App Store 앱 개인정보 | 사용 데이터(제품 상호작용), 식별자(기기 ID), 대략적인 위치. 목적: 분석. 사용자와 연결되지 않음, 추적에 쓰지 않음(추적 허용을 묻는 창 없음) |
+
+푸시와 로그인처럼 다른 기능이 모으는 것은 따로 적습니다. 개인정보처리방침에 적을 글은 [javaboard 견본](https://github.com/2cpukr/javaboard/blob/main/docs/policies/privacy.md)의 6·7·10항에 있습니다.
+
+## 서버 주소
 
 서버 주소는 `--dart-define=API_BASE_URL=https://...`로 바꿀 수 있습니다. 출시 빌드는 https 주소만 씁니다. 개발할 때 http 서버에서 웹편집기까지 열려면 javaboard-flutter README "4단계: 앱 띄우기"의 안드로이드 설정을 더합니다.
 
@@ -82,7 +105,7 @@ PR과 main마다 GitHub이 코드 검사, 분류별 테스트, 가상 폰 테스
 
 - `test/feature` 기능: 2CPU 이름과 설정으로 켜지는지
 - `test/screen` 화면: 2CPU 색의 글자 대비, 버튼 이름
-- `test/security` 보안: 출시 주소가 https인지
+- `test/security` 보안: 출시 주소가 https인지, 구글 애널리틱스에 광고 권한과 회원 정보가 없는지
 - `integration_test` 가상 안드로이드 폰에서 앱을 켜고 진짜 서버의 게시판을 엶
 
 성능과 데이터는 이 저장소에 따로 볼 것이 없어 코어에서만 봅니다. 새로 필요하면 `test/performance`·`test/data`를 만들고 `.github/workflows/tests.yml`의 `categories`에 더합니다.

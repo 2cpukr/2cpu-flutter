@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:javaboard_app/javaboard_app.dart';
 
+import 'google_analytics.dart';
+
 /// 2CPU 서버 주소. 빌드할 때 --dart-define=API_BASE_URL=... 로 바꿀 수 있습니다.
 /// 개발 빌드는 안드로이드 에뮬레이터에서 본 PC의 localhost가 기본입니다.
 const twocpuApiBaseUrl = String.fromEnvironment(
@@ -26,4 +28,5 @@ final twocpuConfig = JavaboardConfig(
     ),
     useMaterial3: true,
   ),
+  analytics: GoogleAnalytics.of(const PushConfig()),
 );
