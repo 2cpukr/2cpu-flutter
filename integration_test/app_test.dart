@@ -16,7 +16,7 @@ void main() {
 
     await app.main();
     await tester.see(find.text('2CPU'));
-    await tester.tapOn(find.byTooltip('내 정보'));
+    await tester.tapOn(find.byTooltip('마이페이지'));
     await tester.tapOn(find.widgetWithText(FilledButton, '로그인'));
     await tester.see(find.text('회원가입'));
     await tester.tapOn(find.byType(BackButton));
