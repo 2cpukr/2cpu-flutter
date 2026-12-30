@@ -38,7 +38,9 @@ void main() {
     await tester
         .pumpWidget(JavaboardApp(session: session, config: twocpuConfig));
     await tester.pumpAndSettle();
-    expect(find.text('글 제목'), findsOneWidget);
+    // 제목 뒤에 댓글 수가 붙습니다.
+    expect(find.textContaining('글 제목'), findsOneWidget);
+    expect(find.text('[3]'), findsOneWidget);
     await expectLater(tester, meetsGuideline(textContrastGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     handle.dispose();
