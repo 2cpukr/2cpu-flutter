@@ -106,7 +106,7 @@ PR과 main마다 GitHub이 코드 검사, 분류별 테스트, 가상 폰 테스
 - `test/feature` 기능: 2CPU 이름과 설정으로 켜지는지
 - `test/screen` 화면: 2CPU 색의 글자 대비, 버튼 이름
 - `test/security` 보안: 출시 주소가 https인지, 구글 애널리틱스에 광고 권한과 회원 정보가 없는지
-- `integration_test` 가상 안드로이드 폰에서 앱을 켜고 진짜 서버의 게시판을 엶
+- `integration_test` 가상 안드로이드 폰에서 앱을 켜고 진짜 서버의 게시판을 엶. 코어만 올리는 PR(`pubspec.lock`의 코어만 바뀜)에서는 건너뛰고 머지한 뒤 main에서 돌림
 
 성능과 데이터는 이 저장소에 따로 볼 것이 없어 코어에서만 봅니다. 새로 필요하면 `test/performance`·`test/data`를 만들고 `.github/workflows/tests.yml`의 `categories`에 더합니다.
 
