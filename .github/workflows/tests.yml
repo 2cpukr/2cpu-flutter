@@ -20,3 +20,5 @@ jobs:
       org: kr.twocpu
       project_name: twocpu_app
       categories: '["feature", "screen", "security"]'
+      # 코어만 올리는 PR은 코어에서 이미 가상 폰으로 보았으니, 머지한 뒤 main에서만 봅니다.
+      skip_emulator_when_core_only: true
